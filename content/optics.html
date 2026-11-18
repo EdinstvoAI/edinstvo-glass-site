@@ -1,4 +1,5 @@
 <p>Refraction, reflection and dispersion share a screen-space dielectric model.</p>
+<p>Version 1.1.6 updates the default material to thickness 18, depth 12, refraction 0.65, transparency 0.96 and frost 0.18. Bloom is 0.08, rim 0.25, lift 0.03 and glint 0.35. Set explicit values to retain an earlier appearance. Highlights follow the surface normal and light direction. Reflection samples follow the reflected ray, with frost controlling their softness.</p>
 <h2>Tune edge refraction</h2>
 <p>Start with <code>refraction</code>. It scales the bend you see in the backdrop. <code>thickness</code> controls how far the backdrop shifts, <code>depth</code> sets the width of the curved edge, and <code>dispersion</code> controls the color fringe.</p>
 <p>Since 1.1.5, the rim bends the backdrop more strongly and retains detail on frosted glass. Artistic dispersion follows that bend and grows toward the edge. Try the settings below with <code>#scene</code> pointing at an existing image or canvas with lines or text.</p>
@@ -8,7 +9,7 @@
 </edinstvo-glass></pre>
 <p>If the glass only blurs, check that it has a backdrop source with visible detail and is rendering with WebGL 2. CSS fallback provides blur and tint.</p>
 <h2>Index and optical path</h2>
-<p><code>ior</code> is the refractive index: 1–2.4, default 1.5. An index of 1 matches air and causes no geometric refraction. Snell refraction uses a thickness-bounded curved profile. <code>thickness</code> is optical depth in CSS pixels, 0–96, default 6; <code>depth</code> is curve width. The independent <code>strokeThickness</code>, 0–8 px, default 1, controls the rim line.</p>
+<p><code>ior</code> is the refractive index: 1–2.4, default 1.5. An index of 1 matches air and causes no geometric refraction. Snell refraction uses a thickness-bounded curved profile. <code>thickness</code> is optical depth in CSS pixels, 0–96, default 18; <code>depth</code> is curve width. The independent <code>strokeThickness</code>, 0–8 px, default 1, controls the rim line.</p>
 <h2>Fresnel reflection</h2>
 <p>When reflection is enabled, the unpolarized dielectric Fresnel equations mix transmitted and reflected colors. Reflection strengthens at grazing surface angles. The environment is the supplied scene image; hidden 3D surroundings are not reconstructed.</p>
 <h2>Two dispersion models</h2>
