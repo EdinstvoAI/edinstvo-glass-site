@@ -81,6 +81,7 @@ function render(page, index) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="LPvk6OahlUw9GNZasLQtcHLn990oZW30fWNNgVdtgZA" />
 <title>${t(page.title)} / Edinstvo Glass</title>
 <meta name="description" content="Real glass for the web. One WebGL material, the same on macOS and Windows.">
 <link rel="icon" href="${base}/logo.png">
