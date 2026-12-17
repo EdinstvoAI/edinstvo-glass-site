@@ -4,7 +4,7 @@ const home = document.body.dataset.home;
 const russian = document.documentElement.lang === "ru";
 const root = document.documentElement;
 
-const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : true);
 root.dataset.mode = isDark() ? "dark" : "light";
 document.querySelector("[data-search-shortcut]").textContent = navigator.platform.includes("Mac") ? "⌘ K" : "Ctrl K";
 
@@ -65,6 +65,23 @@ addEventListener("keydown", event => {
 });
 
 document.addEventListener("click", async (event) => {
+  const backTop = event.target.closest(".back-to-top");
+  if (backTop) {
+    scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    return;
+  }
+  const copyPage = event.target.closest(".copy-page");
+  if (copyPage) {
+    const main = document.querySelector("main");
+    if (!main) return;
+    const text = main.innerText.trim();
+    await navigator.clipboard.writeText(text);
+    const span = copyPage.querySelector("span");
+    const label = span.textContent;
+    span.textContent = russian ? "Скопировано" : "Copied";
+    setTimeout(() => (span.textContent = label), 1200);
+    return;
+  }
   const button = event.target.closest(".copy");
   if (!button) return;
   await navigator.clipboard.writeText(button.nextElementSibling.textContent);
